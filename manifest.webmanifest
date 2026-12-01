@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "HAZUNI PLAN",
+  "short_name": "HAZUNI",
+  "description": "Planeje hoje. Organize sua vida. Construa seu amanhã.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f6fb",
+  "theme_color": "#8d7aff",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

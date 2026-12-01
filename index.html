@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="HAZUNI PLAN — Planeje hoje. Organize sua vida. Construa seu amanhã.">
+  <title>HAZUNI PLAN — Planeje seu amanhã</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="app-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-aside">
+      <a class="brand brand-light" href="#" aria-label="HAZUNI PLAN início">
+        <img src="logo.png" alt="Logo HAZUNI PLAN">
+        <span>HAZUNI <b>PLAN</b></span>
+      </a>
+      <div class="auth-art">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card art-card-main">
+          <div class="art-card-top"><span class="art-dot"></span><span>SEU DIA, COM INTENÇÃO</span><span>•••</span></div>
+          <div class="art-date">SEGUNDA-FEIRA <strong>18</strong> <span>AGOSTO</span></div>
+          <div class="art-task"><i class="art-check">✓</i><span><b>Revisar prioridades</b><small>09:00 — 09:30</small></span><em>Feito</em></div>
+          <div class="art-task active"><i class="art-clock">◷</i><span><b>Foco no projeto</b><small>10:00 — 11:30</small></span><em>Agora</em></div>
+          <div class="art-task"><i class="art-empty"></i><span><b>Uma pausa para você</b><small>12:00 — 12:30</small></span><em>Depois</em></div>
+        </div>
+        <div class="art-note"><span>✦</span><div><b>Um passo de cada vez</b><small>Seu progresso importa.</small></div></div>
+      </div>
+      <div class="auth-tagline"><span>UM NOVO JEITO DE VIVER SUA ROTINA</span><h1>Planeje hoje.<br>Construa seu amanhã.</h1><p>Planeje hoje. Organize sua vida. Construa seu amanhã.</p></div>
+      <div class="auth-footer">© <span id="auth-year"></span> HAZUNI PLAN</div>
+    </div>
+    <main class="auth-main">
+      <div class="auth-form-wrap">
+        <div class="mobile-brand"><img src="logo.png" alt=""><b>HAZUNI <span>PLAN</span></b></div>
+        <div class="auth-heading"><span class="eyebrow">SEU ESPAÇO, SEU TEMPO</span><h2 id="auth-title">Que bom ter você de volta.</h2><p id="auth-subtitle">Entre para continuar seu planejamento.</p></div>
+        <form id="auth-form" class="auth-form" lang="pt-BR" spellcheck="false">
+          <div id="name-field" class="field hidden"><label for="auth-name">Como podemos chamar você?</label><input id="auth-name" name="name" autocomplete="name" placeholder="Seu nome" maxlength="60"></div>
+          <div class="field"><label for="auth-email">E-mail</label><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required></div>
+          <div class="field"><div class="label-row"><label for="auth-password">Senha</label><span id="password-hint" class="hidden">Mínimo de 8 caracteres</span></div><div class="password-wrap"><input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required><button type="button" class="password-toggle" aria-label="Mostrar senha">◉</button></div></div>
+          <p id="auth-error" class="form-error" role="alert"></p>
+          <button id="auth-submit" class="button button-primary auth-submit" type="submit">Entrar <span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-text">Ainda não tem uma conta?</span> <button id="auth-switch" type="button">Criar conta</button></p>
+        <p class="auth-privacy">Seus dados ficam salvos neste dispositivo.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <a class="brand sidebar-brand" href="#" data-page="dashboard"><img src="logo.png" alt="Logo HAZUNI PLAN"><span>HAZUNI <b>PLAN</b></span></a>
+      <div class="workspace-label">ESPAÇO PESSOAL</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span> Visão geral</button>
+        <button class="nav-link" data-page="myday"><span class="nav-icon">◷</span> Meu dia</button>
+        <button class="nav-link" data-page="planning"><span class="nav-icon">✳</span> Planejamento</button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">↺</span> Histórico</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-quote"><span>✦</span><p>“A vida acontece<br>um dia de cada vez.”</p></div>
+        <button id="theme-toggle" class="nav-link theme-toggle"><span class="nav-icon">◐</span><span>Modo escuro</span><span class="theme-switch"></span></button>
+        <button id="logout-button" class="nav-link logout-link"><span class="nav-icon">↪</span> Sair da conta</button>
+        <div class="profile-mini"><div id="profile-avatar" class="avatar">H</div><div class="profile-copy"><b id="profile-name">Olá!</b><small>Meu espaço pessoal</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button mobile-menu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Meu espaço</span><i>/</i><b id="breadcrumb-current">Visão geral</b></div>
+        <div class="topbar-actions"><div class="today-chip"><span class="today-dot"></span><span id="topbar-date"></span></div><button id="quick-add" class="button button-primary top-add"><span>＋</span> Nova atividade</button><button id="mobile-add" class="icon-button mobile-add" aria-label="Nova atividade">＋</button></div>
+      </header>
+      <div id="page-content" class="page-content"></div>
+    </main>
+  </div>
+
+  <div id="activity-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header"><div><span class="eyebrow">UM PLANO DE CADA VEZ</span><h2 id="modal-title">Nova atividade</h2></div><button class="icon-button modal-close" type="button" aria-label="Fechar">×</button></div>
+      <form id="activity-form" lang="pt-BR" spellcheck="false">
+        <input id="activity-id" type="hidden">
+        <div class="form-grid">
+          <div class="field full"><label for="activity-name">Nome da atividade <span class="required">*</span></label><input id="activity-name" required maxlength="100" placeholder="Ex.: Reunião de planejamento"></div>
+          <div class="field full"><label for="activity-description">Descrição detalhada</label><textarea id="activity-description" rows="2" maxlength="1000" placeholder="O que você precisa lembrar sobre essa atividade?"></textarea></div>
+          <div class="field"><label for="activity-date">Data <span class="required">*</span></label><div class="date-picker-wrap"><input id="activity-date" class="date-picker-input" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" required aria-haspopup="dialog" aria-expanded="false"><div class="date-picker hidden"></div></div></div>
+          <div class="field"><label for="activity-category">Categoria</label><select id="activity-category"><option>Trabalho</option><option>Pessoal</option><option>Estudos</option><option>Saúde</option><option>Família</option><option>Lazer</option><option>Finanças</option><option>Outro</option></select></div>
+          <div class="field"><label for="activity-start">Início</label><input id="activity-start" type="time" value="09:00"></div>
+          <div class="field"><label for="activity-end">Término</label><input id="activity-end" type="time" value="10:00"></div>
+          <div class="field"><label for="activity-type">Tipo de planejamento</label><select id="activity-type"><option>Atividade</option><option>Compromisso</option><option>Projeto</option><option>Objetivo</option><option>Acontecimento</option></select></div>
+          <div class="field"><label for="activity-status">Status</label><select id="activity-status"><option>Agendada</option><option>Em andamento</option><option>Realizada</option></select></div>
+          <div class="field full"><label for="activity-notes">Observações</label><textarea id="activity-notes" rows="2" maxlength="1000" placeholder="Notas, links ou detalhes importantes"></textarea></div>
+        </div>
+        <p id="activity-error" class="form-error" role="alert"></p>
+        <div class="modal-actions"><button id="delete-activity" class="button button-danger hidden" type="button">Excluir atividade</button><span class="action-spacer"></span><button class="button button-quiet modal-close" type="button">Cancelar</button><button class="button button-primary" type="submit">Salvar atividade</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
