@@ -192,7 +192,9 @@
     const weekDays = Array.from({ length: 7 }, (_, i) => { const date = new Date(weekStart); date.setDate(weekStart.getDate() + i); return date; });
     const weekEvents = state.activities.filter((a) => a.date >= dateKey(weekStart) && a.date <= dateKey(new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6)));
     const weekDone = weekEvents.filter((a) => a.status === "Realizada").length;
-    return `${pageHeading(`${WEEKDAYS[today.getDay()].toUpperCase()}, ${escapeHtml(formatDate(today, { day: "numeric", month: "long" }).toUpperCase())}`, `${greeting()}, ${escapeHtml(state.user.name.split(" ")[0])} <span>✦</span>`, "Seu planejamento começa com um passo de cada vez.")}<section class="welcome-panel"><div class="welcome-copy"><span class="eyebrow">SEU DIA, COM INTENÇÃO</span><h1>Planeje hoje. <span>Viva melhor.</span></h1><p>Um dia organizado deixa espaço para o que realmente importa.</p><div class="welcome-actions"><button class="button button-primary" data-action="add-today">＋ Planejar meu dia</button><button class="button button-ghost" data-goto="calendar">Ver calendário →</button></div></div><div class="welcome-date"><span class="weekday">${WEEKDAYS[today.getDay()].toUpperCase()}</span><strong>${String(today.getDate()).padStart(2, "0")}</strong><span>${MONTHS[today.getMonth()].toUpperCase()} ${today.getFullYear()}</span></div></section><section class="stats-grid"><article class="card stat-card"><div class="stat-top"><span>Atividades de hoje</span><i class="stat-icon">◷</i></div><div class="stat-value">${todays.length}</div><div class="stat-caption">${todays.length ? "No seu planejamento para hoje" : "Um bom dia para começar"}</div></article><article class="card stat-card"><div class="stat-top"><span>Concluídas</span><i class="stat-icon">✓</i></div><div class="stat-value">${completed}</div><div class="stat-caption">${completion}% do planejado para hoje</div></article><article class="card stat-card"><div class="stat-top"><span>A fazer</span><i class="stat-icon">◌</i></div><div class="stat-value">${pending}</div><div class="stat-caption">${pending ? "No seu ritmo, um passo por vez" : "Tudo em dia por aqui"}</div></article><article class="card stat-card"><div class="stat-top"><span>Esta semana</span><i class="stat-icon">▦</i></div><div class="stat-value">${weekEvents.length}</div><div class="stat-caption">${weekDone} atividade${weekDone === 1 ? "" : "s"} concluída${weekDone === 1 ? "" : "s"}</div></article></section><section class="dashboard-grid"><article class="card section-card"><div class="section-head"><div><div class="section-title">Sua semana</div><span class="section-subtitle">Uma visão leve do que vem por aí</span></div><button class="text-link" data-goto="calendar">Abrir calendário →</button></div><div class="week-strip">${weekDays.map((day) => { const key = dateKey(day); const count = eventsFor(key).length; return `<div class="week-day ${key === todayKey() ? "current" : ""} ${count ? "has-events" : ""}" data-date="${key}"><span class="week-day-name">${WEEKDAYS_SHORT[day.getDay()]}</span><span class="week-day-number">${day.getDate()}</span><i class="week-dot"></i></div>`; }).join("")}</div><div class="week-progress"><div class="progress-meta"><span>Progresso da semana</span><b>${weekEvents.length ? Math.round(weekDone / weekEvents.length * 100) : 0}% concluído</b></div><div class="progress-track"><div class="progress-fill" style="width:${weekEvents.length ? Math.round(weekDone / weekEvents.length * 100) : 0}%"></div></div></div></article><article class="card section-card"><div class="section-head"><div><div class="section-title">Próximos compromissos</div><span class="section-subtitle">O que está esperando por você</span></div><button class="text-link" data-goto="planning">Ver todos →</button></div><div class="upcoming-list">${upcoming.length ? upcoming.map((item) => `<div class="upcoming-item" data-edit="${escapeHtml(item.id)}"><span class="upcoming-time">${item.date === todayKey() ? item.start || "Hoje" : formatDate(safeDate(item.date), { day: "2-digit", month: "short" })}</span><i class="upcoming-mark"></i><div class="upcoming-copy"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.category)} · ${escapeHtml(item.type || "Atividade")}</small></div></div>`).join("") : `<div class="empty-state"><span class="empty-symbol">✦</span>Nenhum compromisso próximo.<br>Que tal planejar algo bom?</div>`}</div></article></section>`;
+    const monthDays = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    const monthProgress = Math.round(today.getDate() / monthDays * 100);
+    return `${pageHeading(`${WEEKDAYS[today.getDay()].toUpperCase()}, ${escapeHtml(formatDate(today, { day: "numeric", month: "long" }).toUpperCase())}`, `${greeting()}, ${escapeHtml(state.user.name.split(" ")[0])} <span>✦</span>`, "Seu planejamento começa com um passo de cada vez.")}<section class="welcome-panel"><div class="welcome-copy"><span class="eyebrow">SEU DIA, COM INTENÇÃO</span><h1>Planeje hoje. <span>Viva melhor.</span></h1><p>Um dia organizado deixa espaço para o que realmente importa.</p><div class="welcome-actions"><button class="button button-primary" data-action="add-today">＋ Planejar meu dia</button><button class="button button-ghost" data-goto="calendar">Ver calendário →</button></div></div><div class="welcome-date"><span class="weekday">${WEEKDAYS[today.getDay()].toUpperCase()}</span><strong>${String(today.getDate()).padStart(2, "0")}</strong><span>${MONTHS[today.getMonth()].toUpperCase()} ${today.getFullYear()}</span></div></section><section class="stats-grid"><article class="card stat-card"><div class="stat-top"><span>Atividades de hoje</span><i class="stat-icon">◷</i></div><div class="stat-value">${todays.length}</div><div class="stat-caption">${todays.length ? "No seu planejamento para hoje" : "Um bom dia para começar"}</div></article><article class="card stat-card"><div class="stat-top"><span>Concluídas</span><i class="stat-icon">✓</i></div><div class="stat-value">${completed}</div><div class="stat-caption">${completion}% do planejado para hoje</div></article><article class="card stat-card"><div class="stat-top"><span>A fazer</span><i class="stat-icon">◌</i></div><div class="stat-value">${pending}</div><div class="stat-caption">${pending ? "No seu ritmo, um passo por vez" : "Tudo em dia por aqui"}</div></article><article class="card stat-card"><div class="stat-top"><span>Esta semana</span><i class="stat-icon">▦</i></div><div class="stat-value">${weekEvents.length}</div><div class="stat-caption">${weekDone} atividade${weekDone === 1 ? "" : "s"} concluída${weekDone === 1 ? "" : "s"}</div></article></section><section class="dashboard-grid"><article class="card section-card"><div class="section-head"><div><div class="section-title">Sua semana</div><span class="section-subtitle">Uma visão leve do que vem por aí</span></div><button class="text-link" data-goto="calendar">Abrir calendário →</button></div><div class="week-strip">${weekDays.map((day) => { const key = dateKey(day); const count = eventsFor(key).length; return `<div class="week-day ${key === todayKey() ? "current" : ""} ${count ? "has-events" : ""}" data-date="${key}"><span class="week-day-name">${WEEKDAYS_SHORT[day.getDay()]}</span><span class="week-day-number">${day.getDate()}</span><i class="week-dot"></i></div>`; }).join("")}</div><div class="week-progress"><div class="progress-meta"><span>Progresso do mês</span><b>${monthProgress}% do mês decorrido</b></div><div class="progress-track"><div class="progress-fill" style="width:${monthProgress}%"></div></div></div></article><article class="card section-card"><div class="section-head"><div><div class="section-title">Próximos compromissos</div><span class="section-subtitle">O que está esperando por você</span></div><button class="text-link" data-goto="planning">Ver todos →</button></div><div class="upcoming-list">${upcoming.length ? upcoming.map((item) => `<div class="upcoming-item" data-edit="${escapeHtml(item.id)}"><span class="upcoming-time">${item.date === todayKey() ? item.start || "Hoje" : formatDate(safeDate(item.date), { day: "2-digit", month: "short" })}</span><i class="upcoming-mark"></i><div class="upcoming-copy"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.category)} · ${escapeHtml(item.type || "Atividade")}</small></div></div>`).join("") : `<div class="empty-state"><span class="empty-symbol">✦</span>Nenhum compromisso próximo.<br>Que tal planejar algo bom?</div>`}</div></article></section>`;
   }
 
   function renderMyDay() {
@@ -272,13 +274,88 @@
     return `${pageHeading("SEUS PRÓXIMOS CAPÍTULOS", "Planejamento", "Compromissos, projetos e objetivos — tudo no seu tempo.", `<button class="button button-primary" data-action="add-selected">＋ Novo plano</button>`)}<div class="planning-tabs">${chips}</div><div class="planning-list">${cards}</div>`;
   }
 
-  function renderHistory() {
-    const items = sortActivities(state.activities.filter((item) => {
+  function getHistoryItems() {
+    return sortActivities(state.activities.filter((item) => {
       const { from, to, category } = state.historyFilters;
       return (!from || item.date >= from) && (!to || item.date <= to) && (!category || item.category === category);
     }));
+  }
+
+  function downloadHistoryReport() {
+    const items = getHistoryItems();
+    const reportMonths = [...new Set(items.map((item) => item.date.slice(0, 7)))];
+    const reportTitle = reportMonths.length === 1
+      ? `Relatório do mês de ${MONTHS[safeDate(`${reportMonths[0]}-01`).getMonth()]} de ${reportMonths[0].slice(0, 4)}`
+      : "Relatório de atividades";
+    const period = items.length
+      ? `${formatDate(safeDate(items[0].date), { day: "2-digit", month: "long", year: "numeric" })} a ${formatDate(safeDate(items[items.length - 1].date), { day: "2-digit", month: "long", year: "numeric" })}`
+      : "Nenhuma atividade encontrada";
+    const rows = items.map((item) => {
+      const date = safeDate(item.date);
+      const cells = [
+        item.name,
+        item.description || "—",
+        formatDate(date, { day: "2-digit", month: "2-digit", year: "numeric" }),
+        item.start || "—",
+        item.end || "—",
+        item.category || "—",
+        item.type || "Atividade",
+        item.status || "—",
+        item.notes || "—"
+      ];
+      return `<tr>${cells.map((value) => `<td>${escapeHtml(value)}</td>`).join("")}</tr>`;
+    }).join("");
+    const html = `<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(reportTitle)}</title>
+  <style>
+    @page { size: A4 landscape; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; color: #29263a; background: #f7f6fb; font: 14px Arial, sans-serif; }
+    main { max-width: 1200px; margin: 0 auto; padding: 28px; background: #fff; border: 1px solid #e8e4f0; border-radius: 12px; }
+    h1 { margin: 0 0 8px; color: #59429a; font-size: 24px; }
+    p { margin: 6px 0; color: #686477; }
+    .table-wrap { margin-top: 24px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 10px 8px; border: 1px solid #e8e4f0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    th { color: #59429a; background: #f2effa; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #faf9fc; }
+    @media print { body { padding: 0; background: #fff; } main { max-width: none; padding: 0; border: 0; } }
+    @media (max-width: 700px) { body { padding: 12px; } main { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>${escapeHtml(reportTitle)}</h1>
+    <p>Período: ${escapeHtml(period)}</p>
+    <p>Relatório gerado em ${escapeHtml(formatDate(new Date(), { day: "2-digit", month: "long", year: "numeric" }))} · ${items.length} atividade${items.length === 1 ? "" : "s"}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nome</th><th>Descrição</th><th>Data</th><th>Hora de início</th><th>Hora de término</th><th>Categoria</th><th>Tipo</th><th>Status</th><th>Observações</th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="9">Nenhuma atividade encontrada para os filtros selecionados.</td></tr>`}</tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>`;
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `relatorio-hazuni-${todayKey()}.html`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Relatório em tabela baixado.");
+  }
+
+  function renderHistory() {
+    const items = getHistoryItems();
     const content = items.length ? `<div class="table-wrap"><table class="history-table"><thead><tr><th>Atividade</th><th>Data</th><th>Horário</th><th>Categoria</th><th>Status</th><th>Ações</th></tr></thead><tbody>${items.map((item) => `<tr data-edit="${escapeHtml(item.id)}"><td>${escapeHtml(item.name)}<br><span class="muted-cell">${escapeHtml(item.type || "Atividade")}</span></td><td>${formatDate(safeDate(item.date), { day: "2-digit", month: "short", year: "numeric" })}</td><td>${escapeHtml(item.start || "—")}${item.end ? ` – ${escapeHtml(item.end)}` : ""}</td><td>${escapeHtml(item.category)}</td><td><span class="badge ${statusClass(item.status)}">${escapeHtml(item.status)}</span></td><td><button type="button" class="activity-delete-button" data-delete-activity="${escapeHtml(item.id)}" aria-label="Excluir ${escapeHtml(item.name)}">Excluir</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty-state"><span class="empty-symbol">↺</span>Nenhuma atividade encontrada para este período.</div>`;
-    return `${pageHeading("SEU CAMINHO ATÉ AQUI", "Histórico", "Relembre atividades por data, mês, ano e categoria.")}<section class="card history-filters"><div class="field"><label for="history-from">De</label><div class="date-picker-wrap"><input id="history-from" class="date-picker-input" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" value="${escapeHtml(formatDateForInput(state.historyFilters.from))}" aria-haspopup="dialog" aria-expanded="false"><div class="date-picker hidden"></div></div></div><div class="field"><label for="history-to">Até</label><div class="date-picker-wrap"><input id="history-to" class="date-picker-input" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" value="${escapeHtml(formatDateForInput(state.historyFilters.to))}" aria-haspopup="dialog" aria-expanded="false"><div class="date-picker hidden"></div></div></div><div class="field"><label for="history-category">Categoria</label><select id="history-category"><option value="">Todas as categorias</option>${["Trabalho", "Pessoal", "Estudos", "Saúde", "Família", "Lazer", "Finanças", "Outro"].map((c) => `<option ${state.historyFilters.category === c ? "selected" : ""}>${c}</option>`).join("")}</select></div><button class="button button-quiet" data-action="clear-history">Limpar filtros</button></section><div class="history-summary">${items.length} atividade${items.length === 1 ? "" : "s"} no seu histórico</div><section class="card section-card">${content}</section>`;
+    return `${pageHeading("SEU CAMINHO ATÉ AQUI", "Histórico", "Relembre atividades por data, mês, ano e categoria.", `<button class="button button-primary" type="button" data-action="export-history">Baixar relatório</button>`)}<section class="card history-filters"><div class="field"><label for="history-from">De</label><div class="date-picker-wrap"><input id="history-from" class="date-picker-input" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" value="${escapeHtml(formatDateForInput(state.historyFilters.from))}" aria-haspopup="dialog" aria-expanded="false"><div class="date-picker hidden"></div></div></div><div class="field"><label for="history-to">Até</label><div class="date-picker-wrap"><input id="history-to" class="date-picker-input" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" value="${escapeHtml(formatDateForInput(state.historyFilters.to))}" aria-haspopup="dialog" aria-expanded="false"><div class="date-picker hidden"></div></div></div><div class="field"><label for="history-category">Categoria</label><select id="history-category"><option value="">Todas as categorias</option>${["Trabalho", "Pessoal", "Estudos", "Saúde", "Família", "Lazer", "Finanças", "Outro"].map((c) => `<option ${state.historyFilters.category === c ? "selected" : ""}>${c}</option>`).join("")}</select></div><button class="button button-quiet" data-action="clear-history">Limpar filtros</button></section><div class="history-summary">${items.length} atividade${items.length === 1 ? "" : "s"} no seu histórico</div><section class="card section-card">${content}</section>`;
   }
 
   function render() {
@@ -520,6 +597,7 @@
         if (action.dataset.action === "add-selected") openActivity();
         if (action.dataset.action === "today") { state.date = new Date(); render(); }
         if (action.dataset.action === "clear-history") { state.historyFilters = { from: "", to: "", category: "" }; render(); }
+        if (action.dataset.action === "export-history") downloadHistoryReport();
         return;
       }
     });

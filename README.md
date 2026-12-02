@@ -8,10 +8,13 @@ O HAZUNI PLAN é um aplicativo web de planejamento pessoal para organizar ativid
 
 - Criar uma conta local e entrar com e-mail e senha.
 - Ver um resumo das atividades de hoje e da semana.
+- Acompanhar no painel o avanço dos dias do mês, com 100% somente no último dia.
 - Planejar o dia com horários, categorias, status, descrições e observações.
 - Criar, editar e excluir atividades, compromissos, projetos, objetivos e acontecimentos.
 - Navegar pelo calendário nos modos dia, semana, mês e ano.
 - Filtrar o histórico por intervalo de datas e categoria.
+- Baixar do Histórico um relatório HTML com as atividades organizadas em tabela e os filtros aplicados.
+- Usar o layout em celulares com espaçamento para a área segura inferior do dispositivo.
 - Alternar entre tema claro e escuro.
 - Instalar como aplicativo e acessar o shell do app offline após o primeiro carregamento, em navegadores compatíveis.
 

@@ -9,3 +9,4 @@ body.dark{--bg:#171622;--surface:#211f2d;--surface-soft:#282535;--text:#efedf5;-
 body{font-size:15px}
 .brand img{width:48px;height:48px}.sidebar-brand img{width:48px;height:48px}.mobile-brand img{width:44px;height:44px}.activity-delete-button{flex:none;padding:7px 9px;border:1px solid #f2dade;border-radius:8px;background:#fff7f8;color:#bb5964;font-size:10px;font-weight:600;line-height:1}.activity-delete-button:hover{border-color:#e9bec4;background:#ffeff1}.history-table td:last-child{white-space:nowrap}body.dark .activity-delete-button{border-color:#55383f;background:#382b32;color:#f09aa3}
 .welcome-actions [data-goto="calendar"],.dashboard-grid .section-head>[data-goto="calendar"]{display:none!important}
+@media(max-width:850px){.page-content{padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px))}.modal-backdrop{padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px))}}
